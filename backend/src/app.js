@@ -22,6 +22,14 @@ app.use(
   require("./routes/project.routes")
 );
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "RBAC API is running successfully",
+    version: "1.0.0"
+  });
+});
+
 app.use(errorHandler)
 
 module.exports = app;
